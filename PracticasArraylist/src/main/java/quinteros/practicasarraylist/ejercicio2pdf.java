@@ -73,4 +73,8 @@ public class ejercicio2pdf {
         return numero;
     }
     
+    public static void main(String[] args) {
+        System.out.println("Hello World!");
+    }
+    
 }

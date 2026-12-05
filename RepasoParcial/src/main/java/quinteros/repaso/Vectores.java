@@ -22,7 +22,7 @@ import java.util.Scanner;
  *   - longitud = vector.length
  *
  * @author Usuario
- */
+*/
 public class Vectores {
     private final Scanner teclado = new Scanner(System.in);
 
