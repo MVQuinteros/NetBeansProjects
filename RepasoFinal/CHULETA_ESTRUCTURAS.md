@@ -159,5 +159,5 @@ Collections.sort(notas, Comparator.reverseOrder()); // mayor a menor
 6. Comparar `String` con `>` o `<` (hay que usar `compareTo`).
 7. Confundir fila con columna: el primer índice es la fila.
 8. Mezclar `nextInt()` con `nextLine()` sin limpiar el Enter.
-9. Dividir enteros y esperar decimales: usar `(double) suma / cant`.
+9. Dividir enteros y esperar decimales: usar `(float) suma / cant`.
 10. Modificar una lista con un `for-each` mientras la recorrés (usar `removeIf` o iterador).

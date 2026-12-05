@@ -35,7 +35,7 @@ public class Listas {
 
     /**
      * Metodo de apoyo: muestra cualquier ArrayList con su indice.
-     * El <?> significa "lista de cualquier tipo" (String, Integer, Double...).
+     * El <?> significa "lista de cualquier tipo" (String, Integer, Float...).
      */
     private void mostrarLista(ArrayList<?> lista, String mensaje) {
         System.out.println(mensaje);
@@ -69,18 +69,18 @@ public class Listas {
 
     /**
      * ============ EJERCICIO 14 ============
-     * Consigna: cargar N notas en un ArrayList<Double> y mostrar
+     * Consigna: cargar N notas en un ArrayList<Float> y mostrar
      * el promedio, la nota maxima y la minima.
      *
      * Collections.max() y Collections.min() ya vienen resueltos en Java.
      */
     public void ej14NotasDinamicas() {
         int cant = consola.traerCantidad("Cuantas notas queres cargar? ");
-        ArrayList<Double> notas = new ArrayList<>();
+        ArrayList<Float> notas = new ArrayList<>();
 
-        double suma = 0;
+        float suma = 0;
         for (int x = 0; x < cant; x++) {
-            double nota = consola.traerDouble("Nota " + (x + 1) + ": ");
+            float nota = consola.traerFloat("Nota " + (x + 1) + ": ");
             notas.add(nota);
             suma = suma + nota;
         }
@@ -172,11 +172,11 @@ public class Listas {
         int cant = consola.traerCantidad("Cuantos datos queres cargar? ");
 
         ArrayList<String> nombres = new ArrayList<>();
-        ArrayList<Double> notas = new ArrayList<>();
+        ArrayList<Float> notas = new ArrayList<>();
 
         for (int x = 0; x < cant; x++) {
             nombres.add(consola.traerString("Nombre " + (x + 1) + ": "));
-            notas.add(consola.traerDouble("Nota " + (x + 1) + ": "));
+            notas.add(consola.traerFloat("Nota " + (x + 1) + ": "));
         }
 
         mostrarLista(nombres, "\nNombres sin ordenar:");

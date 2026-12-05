@@ -60,7 +60,7 @@ public class Matrices {
         }
 
         // La cantidad total de elementos es filas * columnas.
-        double promedio = (double) suma / (filas * columnas);
+        float promedio = (float) suma / (filas * columnas);
 
         System.out.println("Suma de todos los elementos: " + suma);
         System.out.println("Promedio: " + promedio);

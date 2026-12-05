@@ -24,8 +24,8 @@ public class Integrador {
     /**
      * ============ EJERCICIO 27 ============
      * Consigna: cargar las notas de N alumnos en M materias.
-     *   - Guardar las notas de cada alumno en un ArrayList<Double>.
-     *   - Juntar todo en una matriz double[N][M].
+     *   - Guardar las notas de cada alumno en un ArrayList<Float>.
+     *   - Juntar todo en una matriz float[N][M].
      *   - Mostrar el promedio de cada alumno (por fila).
      *   - Mostrar el promedio de cada materia (por columna).
      *   - Mostrar el alumno con mejor promedio general.
@@ -39,18 +39,18 @@ public class Integrador {
         int cantMaterias = consola.traerCantidad("Cantidad de materias: ");
 
         // 1) Cargo las notas: una lista por alumno, todas dentro de otra lista.
-        ArrayList<ArrayList<Double>> notasPorAlumno = new ArrayList<>();
+        ArrayList<ArrayList<Float>> notasPorAlumno = new ArrayList<>();
         for (int alumno = 0; alumno < cantAlumnos; alumno++) {
-            ArrayList<Double> filaDeNotas = new ArrayList<>();
+            ArrayList<Float> filaDeNotas = new ArrayList<>();
             System.out.println("\nAlumno " + alumno + ":");
             for (int materia = 0; materia < cantMaterias; materia++) {
-                filaDeNotas.add(consola.traerDouble("  Nota materia " + materia + ": "));
+                filaDeNotas.add(consola.traerFloat("  Nota materia " + materia + ": "));
             }
             notasPorAlumno.add(filaDeNotas);
         }
 
-        // 2) LISTA DE LISTAS -> MATRIZ double[][]
-        double[][] matriz = new double[cantAlumnos][cantMaterias];
+        // 2) LISTA DE LISTAS -> MATRIZ float[][]
+        float[][] matriz = new float[cantAlumnos][cantMaterias];
         for (int alumno = 0; alumno < cantAlumnos; alumno++) {
             for (int materia = 0; materia < cantMaterias; materia++) {
                 matriz[alumno][materia] = notasPorAlumno.get(alumno).get(materia);
@@ -59,9 +59,9 @@ public class Integrador {
         consola.mostrarMatriz(matriz, "\nMatriz de notas (alumnos x materias):");
 
         // 3) Promedio por alumno = sumar toda la FILA y dividir por materias.
-        double[] promedioAlumno = new double[cantAlumnos];
+        float[] promedioAlumno = new float[cantAlumnos];
         for (int alumno = 0; alumno < cantAlumnos; alumno++) {
-            double suma = 0;
+            float suma = 0;
             for (int materia = 0; materia < cantMaterias; materia++) {
                 suma = suma + matriz[alumno][materia];
             }
@@ -69,9 +69,9 @@ public class Integrador {
         }
 
         // 4) Promedio por materia = sumar toda la COLUMNA y dividir por alumnos.
-        double[] promedioMateria = new double[cantMaterias];
+        float[] promedioMateria = new float[cantMaterias];
         for (int materia = 0; materia < cantMaterias; materia++) {
-            double suma = 0;
+            float suma = 0;
             for (int alumno = 0; alumno < cantAlumnos; alumno++) {
                 suma = suma + matriz[alumno][materia];
             }
@@ -102,7 +102,7 @@ public class Integrador {
         // 7) Ranking: copio el vector a un ArrayList y lo ordeno de mayor a menor.
         //    (Si quisiera conservar el nombre del alumno, habria que ordenar en
         //     paralelo como en el ejercicio 4 de Vectores.)
-        ArrayList<Double> ranking = new ArrayList<>();
+        ArrayList<Float> ranking = new ArrayList<>();
         for (int alumno = 0; alumno < cantAlumnos; alumno++) {
             ranking.add(promedioAlumno[alumno]);
         }

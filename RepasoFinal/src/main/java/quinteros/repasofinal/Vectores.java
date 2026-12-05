@@ -50,9 +50,9 @@ public class Vectores {
             suma = suma + numeros[x];
         }
 
-        // El promedio es double para no perder los decimales.
-        // Convierto 'suma' a double antes de dividir.
-        double promedio = (double) suma / cant;
+        // El promedio es float para no perder los decimales.
+        // Convierto 'suma' a float antes de dividir.
+        float promedio = (float) suma / cant;
         System.out.println("Suma total: " + suma);
         System.out.println("Promedio: " + promedio);
 
@@ -150,11 +150,11 @@ public class Vectores {
     public void ej4NombresNotasParalelos() {
         int cant = consola.traerCantidad("Cuantos alumnos queres cargar? ");
         String[] nombres = new String[cant];
-        double[] notas = new double[cant];
+        float[] notas = new float[cant];
 
         for (int x = 0; x < cant; x++) {
             nombres[x] = consola.traerString("Nombre del alumno " + (x + 1) + ": ");
-            notas[x] = consola.traerDouble("Nota de " + nombres[x] + ": ");
+            notas[x] = consola.traerFloat("Nota de " + nombres[x] + ": ");
         }
 
         // Muestro los vectores paralelos juntos.
@@ -164,9 +164,9 @@ public class Vectores {
         }
 
         // Promedio + busqueda del mayor y del menor en UNA pasada.
-        double suma = 0;
-        double mayor = notas[0];
-        double menor = notas[0];
+        float suma = 0;
+        float mayor = notas[0];
+        float menor = notas[0];
         int posMayor = 0;
 
         for (int x = 0; x < cant; x++) {

@@ -11,7 +11,7 @@ import java.util.Scanner;
  *   - Hay UN solo Scanner para todo el programa. Si cada clase creara su propio
  *     Scanner(System.in), se pelearían por el mismo teclado y aparecerían bugs
  *     raros al mezclar nextInt() con nextLine().
- *   - Los metodos de apoyo (traerInt, traerDouble, mostrarVector, etc.) se
+ *   - Los metodos de apoyo (traerInt, traerFloat, mostrarVector, etc.) se
  *     escriben una sola vez y se reutilizan en todos los ejercicios.
  *
  * @author Usuario
@@ -57,15 +57,15 @@ public class Consola {
     }
 
     /**
-     * Pide un numero decimal (double) por teclado.
+     * Pide un numero decimal (float) por teclado.
      * Acepta coma o punto: "7,5" y "7.5" valen lo mismo.
      */
-    public double traerDouble(String mensaje) {
+    public float traerFloat(String mensaje) {
         while (true) {
             System.out.print(mensaje);
             String ingreso = teclado.nextLine().trim().replace(",", ".");
             try {
-                return Double.parseDouble(ingreso);
+                return Float.parseFloat(ingreso);
             } catch (NumberFormatException e) {
                 System.out.println("Error: ingresa un numero (podes usar coma o punto).");
             }
@@ -94,7 +94,7 @@ public class Consola {
     /**
      * Muestra un vector de decimales con su indice.
      */
-    public void mostrarVector(double[] vector, String mensaje) {
+    public void mostrarVector(float[] vector, String mensaje) {
         System.out.println(mensaje);
         for (int x = 0; x < vector.length; x++) {
             System.out.println("  [" + x + "] " + vector[x]);
@@ -118,7 +118,7 @@ public class Consola {
     /**
      * Muestra una matriz de decimales como una tabla.
      */
-    public void mostrarMatriz(double[][] matriz, String mensaje) {
+    public void mostrarMatriz(float[][] matriz, String mensaje) {
         System.out.println(mensaje);
         for (int fila = 0; fila < matriz.length; fila++) {
             for (int col = 0; col < matriz[fila].length; col++) {
