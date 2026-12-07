@@ -10,13 +10,14 @@ import java.util.Scanner;
  */
 
 /**
+ * Ejercicio integrador.
+ *
+ * Cargar las notas de N alumnos en M materias guardando cada alumno
+ * en un {@code ArrayList<Float>}; pasarlas a una matriz; mostrar el
+ * promedio por alumno (fila) y por materia (columna), el mejor promedio
+ * y un ranking de promedios ordenado.
  *
  * @author Usuario
- * 
-27. **★** Cargar las notas de N alumnos en M materias guardando cada alumno
-    en un `ArrayListFloat>`; pasarlas a una matriz; mostrar promedio por
-    **alumno** (fila) y por **materia** (columna), el **mejor promedio** y un
-    **ranking** de promedios ordenado.
  */
 
 public class ej1 {
