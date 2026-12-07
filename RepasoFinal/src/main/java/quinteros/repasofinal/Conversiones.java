@@ -5,7 +5,7 @@ import java.util.ArrayList;
 /**
  * Clase Conversiones
  *
- * Ejercicios 19 a 26: PASAR datos de una estructura a otra.
+ * Ejercicios 32 a 40: PASAR datos de una estructura a otra.
  * Este es el corazon del repaso final:
  *
  *      vector  <->  ArrayList  <->  matriz  <->  lista de listas
@@ -67,14 +67,14 @@ public class Conversiones {
     }
 
     /**
-     * ============ EJERCICIO 19 ============
+     * ============ EJERCICIO 32 ============
      * Consigna: pasar un int[] a ArrayList<Integer> y despues
      * volver del ArrayList a un int[].
      *
      * IDA:  recorro el vector y hago lista.add(vector[x]).
      * VUELTA: creo un vector del tamaño de la lista y copio con get(x).
      */
-    public void ej19VectorAArrayListYVuelta() {
+    public void ej32VectorAArrayListYVuelta() {
         int cant = consola.traerCantidad("Cuantos numeros queres cargar? ");
         int[] vector = cargarVector(cant);
         consola.mostrarVector(vector, "\nVector original:");
@@ -95,12 +95,12 @@ public class Conversiones {
     }
 
     /**
-     * ============ EJERCICIO 20 ============
+     * ============ EJERCICIO 33 ============
      * Consigna: cargar un ArrayList<Integer> y convertirlo a int[].
      *
      * La cantidad de elementos es lista.size(), no .length.
      */
-    public void ej20ArrayListAVector() {
+    public void ej33ArrayListAVector() {
         int cant = consola.traerCantidad("Cuantos numeros queres cargar? ");
         ArrayList<Integer> lista = new ArrayList<>();
 
@@ -118,7 +118,7 @@ public class Conversiones {
     }
 
     /**
-     * ============ EJERCICIO 21 ============
+     * ============ EJERCICIO 34 ============
      * Consigna: cargar un vector de N elementos y "reformarlo" en una
      * matriz de F x C (la cantidad de elementos tiene que coincidir).
      *
@@ -126,7 +126,7 @@ public class Conversiones {
      * El elemento x del vector va a la fila (x / columnas) y
      * a la columna (x % columnas).
      */
-    public void ej21VectorAMatriz() {
+    public void ej34VectorAMatriz() {
         int cant = consola.traerCantidad("Cuantos numeros tiene el vector? ");
         int[] vector = cargarVector(cant);
 
@@ -152,13 +152,13 @@ public class Conversiones {
     }
 
     /**
-     * ============ EJERCICIO 22 ============
+     * ============ EJERCICIO 35 ============
      * Consigna: pasar una matriz de N x M a un vector (APLANARLA).
      *
      * Se recorre fila por fila y se va guardando en el vector.
      * El vector resultante tiene N * M elementos.
      */
-    public void ej22MatrizAVector() {
+    public void ej35MatrizAVector() {
         int filas = consola.traerCantidad("Cantidad de filas: ");
         int columnas = consola.traerCantidad("Cantidad de columnas: ");
         int[][] matriz = cargarMatriz(filas, columnas);
@@ -178,13 +178,13 @@ public class Conversiones {
     }
 
     /**
-     * ============ EJERCICIO 23 ============
+     * ============ EJERCICIO 36 ============
      * Consigna: pasar una matriz de N x M a un ArrayList<Integer>.
      *
      * Es igual que aplanar a vector, pero usando add() y sin saber
      * de antemano cuantas posiciones voy a ocupar.
      */
-    public void ej23MatrizAArrayList() {
+    public void ej36MatrizAArrayList() {
         int filas = consola.traerCantidad("Cantidad de filas: ");
         int columnas = consola.traerCantidad("Cantidad de columnas: ");
         int[][] matriz = cargarMatriz(filas, columnas);
@@ -201,13 +201,13 @@ public class Conversiones {
     }
 
     /**
-     * ============ EJERCICIO 24 ============
+     * ============ EJERCICIO 37 ============
      * Consigna: cargar un ArrayList<Integer> y armar una matriz de F x C.
      *
      * La lista aporta los datos; la matriz aporta la forma.
      * El elemento x de la lista va a [x / columnas][x % columnas].
      */
-    public void ej24ArrayListAMatriz() {
+    public void ej37ArrayListAMatriz() {
         int cant = consola.traerCantidad("Cuantos numeros tiene el ArrayList? ");
         ArrayList<Integer> lista = new ArrayList<>();
 
@@ -234,7 +234,7 @@ public class Conversiones {
     }
 
     /**
-     * ============ EJERCICIO 25 ============
+     * ============ EJERCICIO 38 ============
      * Consigna: pasar una matriz int[][] a ArrayList<ArrayList<Integer>>
      * y despues volver a int[][].
 
@@ -243,7 +243,7 @@ public class Conversiones {
      * VUELTA: las dimensiones salen de lista.size() (filas) y
      *         lista.get(0).size() (columnas).
      */
-    public void ej25MatrizYListaDeListas() {
+    public void ej38MatrizYListaDeListas() {
         int filas = consola.traerCantidad("Cantidad de filas: ");
         int columnas = consola.traerCantidad("Cantidad de columnas: ");
         int[][] matriz = cargarMatriz(filas, columnas);
@@ -278,7 +278,7 @@ public class Conversiones {
     }
 
     /**
-     * ============ EJERCICIO 26 ============
+     * ============ EJERCICIO 39 ============
      * Consigna:
      *   a) cargar una matriz de N x M,
      *   b) extraer UNA fila y UNA columna elegidas a vectores,
@@ -288,7 +288,7 @@ public class Conversiones {
      * Extraer columna C:  vector[fila] = matriz[fila][C]
      * Armar matriz:       int[][] nueva = { filaA, filaB };
      */
-    public void ej26FilaColumnaYArmado() {
+    public void ej39FilaColumnaYArmado() {
         int filas = consola.traerCantidad("Cantidad de filas: ");
         int columnas = consola.traerCantidad("Cantidad de columnas: ");
         int[][] matriz = cargarMatriz(filas, columnas);
@@ -344,5 +344,71 @@ public class Conversiones {
         // Cada vector pasa a ser una fila de la matriz nueva.
         int[][] armada = { filaA, filaB };
         consola.mostrarMatriz(armada, "Matriz armada desde los dos vectores:");
+    }
+
+    /**
+     * ============ EJERCICIO 40 (EXTRA) ============
+     * Consigna: hacer el "paseo" completo entre las tres estructuras,
+     * pero usando los metodos REUTILIZABLES de la clase Conversor.
+     *
+     * La idea es que veas que ya no hace falta repetir los bucles de
+     * conversion en cada ejercicio: se escriben UNA vez y se llaman.
+     *
+     *   vector -> ArrayList -> matriz -> vector -> ordenar
+     *   matriz -> ArrayList ordenado
+     *   matriz -> lista de listas -> matriz
+     *   extraer fila / columna y armar una matriz nueva
+     */
+    public void ej40PaseoConConversor() {
+        int filas = consola.traerCantidad("Cantidad de filas: ");
+        int columnas = consola.traerCantidad("Cantidad de columnas: ");
+        int total = filas * columnas;
+
+        // 1) Cargo el vector original (total = filas * columnas).
+        int[] vector = cargarVector(total);
+        consola.mostrarVector(vector, "\n1) Vector original:");
+
+        // 2) VECTOR -> ARRAYLIST
+        ArrayList<Integer> lista = Conversor.vectorAArrayList(vector);
+        System.out.println("\n2) Vector -> ArrayList: " + lista);
+
+        // 3) ARRAYLIST -> MATRIZ
+        int[][] matriz = Conversor.arrayListAMatriz(lista, filas, columnas);
+        consola.mostrarMatriz(matriz, "3) ArrayList -> matriz " + filas + " x " + columnas + ":");
+
+        // 4) MATRIZ -> VECTOR (aplanar)
+        int[] aplanado = Conversor.matrizAVector(matriz);
+        consola.mostrarVector(aplanado, "4) Matriz -> vector (aplanado):");
+
+        // 5) ORDENAR EL VECTOR de menor a mayor (burbuja reutilizable).
+        Conversor.ordenarVectorMenorAMayor(aplanado);
+        consola.mostrarVector(aplanado, "5) Vector ordenado de menor a mayor:");
+
+        // 6) MATRIZ -> ARRAYLIST y ordenarlo de mayor a menor.
+        //    (Una sola linea: primero convierto y despues ordeno.)
+        ArrayList<Integer> ordenadaMayorAMenor =
+                Conversor.ordenarListaMayorAMenor(Conversor.matrizAArrayList(matriz));
+        System.out.println("\n6) Matriz -> ArrayList ordenado de mayor a menor: " + ordenadaMayorAMenor);
+
+        // 7) MATRIZ -> LISTA DE LISTAS
+        ArrayList<ArrayList<Integer>> listaDeListas = Conversor.matrizAListaDeListas(matriz);
+        System.out.println("\n7) Matriz -> lista de listas:");
+        for (int f = 0; f < listaDeListas.size(); f++) {
+            System.out.println("   " + listaDeListas.get(f));
+        }
+
+        // 8) LISTA DE LISTAS -> MATRIZ (vuelta)
+        int[][] vuelta = Conversor.listaDeListasAMatriz(listaDeListas);
+        consola.mostrarMatriz(vuelta, "8) Lista de listas -> matriz:");
+
+        // 9) EXTRAER una fila y una columna.
+        consola.mostrarVector(Conversor.filaDeMatriz(matriz, 0), "\n9) Fila 0 extraida:");
+        consola.mostrarVector(Conversor.columnaDeMatriz(matriz, 0), "10) Columna 0 extraida:");
+
+        // 10) ARMAR una matriz nueva con dos vectores-fila.
+        int[] primeraFila = Conversor.filaDeMatriz(matriz, 0);
+        int[] ultimaFila = Conversor.filaDeMatriz(matriz, filas - 1);
+        int[][] armada = Conversor.matrizDesdeFilas(primeraFila, ultimaFila);
+        consola.mostrarMatriz(armada, "11) Matriz nueva con la primera y la ultima fila:");
     }
 }

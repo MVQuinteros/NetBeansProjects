@@ -7,7 +7,7 @@ import java.util.Comparator;
 /**
  * Clase Integrador
  *
- * Ejercicios 27 y 28: consignas tipo EXAMEN que combinan todo.
+ * Ejercicios 41, 42 y 43: consignas tipo EXAMEN que combinan todo.
  * Aca no hay una sola estructura: hay que pasear los datos entre
  * vectores, matrices y ArrayList, y usar lo aprendido en los otros bloques.
  *
@@ -22,7 +22,7 @@ public class Integrador {
     }
 
     /**
-     * ============ EJERCICIO 27 ============
+     * ============ EJERCICIO 41 ============
      * Consigna: cargar las notas de N alumnos en M materias.
      *   - Guardar las notas de cada alumno en un ArrayList<Float>.
      *   - Juntar todo en una matriz float[N][M].
@@ -33,8 +33,12 @@ public class Integrador {
      *
      * Este ejercicio usa TODO: ArrayList de listas, matriz, vector,
      * ordenamiento y busqueda del mayor.
+     *
+     * VERSION EXTRA: usa ArrayList<ArrayList<Float>> y
+     * Comparator.reverseOrder(), que NO estan en el PDF basico de listas.
+     * La version 42 hace lo mismo usando solo lo visto.
      */
-    public void ej27AlumnosPorMaterias() {
+    public void ej41AlumnosPorMateriasConListaDeListas() {
         int cantAlumnos = consola.traerCantidad("Cantidad de alumnos: ");
         int cantMaterias = consola.traerCantidad("Cantidad de materias: ");
 
@@ -110,12 +114,100 @@ public class Integrador {
 
         System.out.println("\nRanking de promedios (mayor a menor):");
         for (int x = 0; x < ranking.size(); x++) {
-            System.out.println("  " + (x + 1) + "°: " + ranking.get(x));
+            System.out.println("  " + (x + 1) + ") " + ranking.get(x));
         }
     }
 
     /**
-     * ============ EJERCICIO 28 ============
+     * ============ EJERCICIO 42 ============
+     * Consigna: misma idea que el ejercicio 41, pero usando SOLO lo visto:
+     *   - ArrayList<Float> para las notas de cada alumno,
+     *   - matriz float[][] para guardar los datos,
+     *   - vectores para los promedios,
+     *   - ArrayList<Float> para el ranking.
+     *
+     * No usa ArrayList<ArrayList<...>> ni Comparator.reverseOrder().
+     * Para mostrar el ranking de mayor a menor, ordena de menor a mayor
+     * con Collections.sort() y despues lo recorre al reves con get()/size().
+     */
+    public void ej42AlumnosPorMateriasSoloVisto() {
+        int cantAlumnos = consola.traerCantidad("Cantidad de alumnos: ");
+        int cantMaterias = consola.traerCantidad("Cantidad de materias: ");
+
+        float[][] matriz = new float[cantAlumnos][cantMaterias];
+
+        // 1) Cargo cada alumno en un ArrayList<Float> y paso sus notas a la matriz.
+        for (int alumno = 0; alumno < cantAlumnos; alumno++) {
+            ArrayList<Float> filaDeNotas = new ArrayList<>();
+            System.out.println("\nAlumno " + alumno + ":");
+
+            for (int materia = 0; materia < cantMaterias; materia++) {
+                filaDeNotas.add(consola.traerFloat("  Nota materia " + materia + ": "));
+            }
+
+            for (int materia = 0; materia < filaDeNotas.size(); materia++) {
+                matriz[alumno][materia] = filaDeNotas.get(materia);
+            }
+        }
+        consola.mostrarMatriz(matriz, "\nMatriz de notas (alumnos x materias):");
+
+        // 2) Promedio por alumno = sumar toda la FILA y dividir por materias.
+        float[] promedioAlumno = new float[cantAlumnos];
+        for (int alumno = 0; alumno < cantAlumnos; alumno++) {
+            float suma = 0;
+            for (int materia = 0; materia < cantMaterias; materia++) {
+                suma = suma + matriz[alumno][materia];
+            }
+            promedioAlumno[alumno] = suma / cantMaterias;
+        }
+
+        // 3) Promedio por materia = sumar toda la COLUMNA y dividir por alumnos.
+        float[] promedioMateria = new float[cantMaterias];
+        for (int materia = 0; materia < cantMaterias; materia++) {
+            float suma = 0;
+            for (int alumno = 0; alumno < cantAlumnos; alumno++) {
+                suma = suma + matriz[alumno][materia];
+            }
+            promedioMateria[materia] = suma / cantAlumnos;
+        }
+
+        // 4) Muestro los promedios.
+        System.out.println("\nPromedio por alumno:");
+        for (int alumno = 0; alumno < cantAlumnos; alumno++) {
+            System.out.println("  Alumno " + alumno + ": " + promedioAlumno[alumno]);
+        }
+
+        System.out.println("\nPromedio por materia:");
+        for (int materia = 0; materia < cantMaterias; materia++) {
+            System.out.println("  Materia " + materia + ": " + promedioMateria[materia]);
+        }
+
+        // 5) Alumno con mejor promedio: suponer el primero y comparar.
+        int mejorAlumno = 0;
+        for (int alumno = 1; alumno < cantAlumnos; alumno++) {
+            if (promedioAlumno[alumno] > promedioAlumno[mejorAlumno]) {
+                mejorAlumno = alumno;
+            }
+        }
+        System.out.println("\nMejor promedio: Alumno " + mejorAlumno
+                + " con " + promedioAlumno[mejorAlumno]);
+
+        // 6) Ranking en ArrayList. Collections.sort() ordena de menor a mayor.
+        ArrayList<Float> ranking = new ArrayList<>();
+        for (int alumno = 0; alumno < cantAlumnos; alumno++) {
+            ranking.add(promedioAlumno[alumno]);
+        }
+        Collections.sort(ranking);
+
+        // 7) Para mostrar de mayor a menor, recorro la lista al reves.
+        System.out.println("\nRanking de promedios (mayor a menor):");
+        for (int x = ranking.size() - 1; x >= 0; x--) {
+            System.out.println("  " + (ranking.size() - x) + ") " + ranking.get(x));
+        }
+    }
+
+    /**
+     * ============ EJERCICIO 43 ============
      * Consigna (PASE COMPLETO):
      *   1. Cargar un vector de F*C enteros.
      *   2. Pasarlo a un ArrayList<Integer>.
@@ -126,7 +218,7 @@ public class Integrador {
      *
      * Es el mismo dato viajando por TODAS las estructuras.
      */
-    public void ej28PaseCompleto() {
+    public void ej43PaseCompleto() {
         int filas = consola.traerCantidad("Cantidad de filas: ");
         int columnas = consola.traerCantidad("Cantidad de columnas: ");
         int total = filas * columnas;
